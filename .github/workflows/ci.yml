@@ -1,0 +1,71 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: go mod verify
+      - run: go test ./...
+        env:
+          CGO_ENABLED: '0'
+      - run: go vet ./...
+        env:
+          CGO_ENABLED: '0'
+      - run: node --check web/app.js
+      - run: node --check web/i18n.js
+      - run: node --test scripts/test-i18n.cjs
+      - if: runner.os != 'Windows'
+        run: CGO_ENABLED=1 go test -race ./...
+
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target_os: [windows, linux]
+        arch: [amd64, arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: bash scripts/build-portable.sh '${{ matrix.target_os }}' '${{ matrix.arch }}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LocalFly-${{ matrix.target_os }}-${{ matrix.arch }}
+          path: |
+            dist/*.zip
+            dist/*.zip.sha256
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: bash scripts/build-macos.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LocalFly-macos-universal
+          path: |
+            dist/*.dmg
+            dist/*.sha256

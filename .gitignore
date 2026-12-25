@@ -1,0 +1,40 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Reproducible build / preview output
+/build/
+/dist/
+/output/
+/localfly
+/localfly.exe
+*.test
+*.test.exe
+*.prof
+/coverage*
+
+# Runtime data (never publish device identities or transferred files)
+.localfly/
+/dev-data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+
+# Local credentials and environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
