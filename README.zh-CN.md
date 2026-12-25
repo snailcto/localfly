@@ -4,6 +4,8 @@
 
 ## 中文
 
+![LocalFly desktop preview](docs/screenshots/localfly-overview.svg)
+
 LocalFly 是一个局域网传输工具，用于在两台安装了 LocalFly 的设备之间快速发送文字、图片和文件。设备通过 mDNS 自动发现，首次连接由对方确认；配对凭证保存在本机，重启或 DHCP 更换 IP 后会自动重新发现并恢复连接。无需账号、云服务或手动输入 IP。
 
 ### 功能

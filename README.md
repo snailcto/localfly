@@ -2,6 +2,8 @@
 
 > [简体中文](README.zh-CN.md)
 
+![LocalFly desktop preview](docs/screenshots/localfly-overview.svg)
+
 LocalFly is a fast local-network transfer tool for sending text, images, and files between two devices running LocalFly. Devices are discovered automatically with mDNS. The first connection requires approval by the other device; trusted credentials are stored locally, so the connection can be rediscovered after a restart or a DHCP address change. No account, cloud relay, or manual IP entry is required.
 
 ### Features
